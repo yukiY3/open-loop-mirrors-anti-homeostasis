@@ -5,7 +5,8 @@
 [English Full Report](REPORT_en.md) | [中文技术总报告](REPORT_zh.md) | **中文完整论文** | [README](README.md)
 
 **作者（Author）**：Ye Zhangche（`yukiY3`）  
-**版本状态**：`v1.0.0` 终稿收官封箱版（Journal-Ready Final Edition）  
+**版本状态**：`v1.0.1` 终稿收官封箱与 Zenodo 永久归档版（Journal-Ready Final Edition）  
+**Zenodo 永久 DOI**：概念 DOI（全版本）[10.5281/zenodo.25789047](https://doi.org/10.5281/zenodo.25789047) ｜ `v1.0.1` 归档 [10.5281/zenodo.25789048](https://doi.org/10.5281/zenodo.25789048)  
 **代码与数据仓库**：[`yukiY3/open-loop-mirrors-anti-homeostasis`](https://github.com/yukiY3/open-loop-mirrors-anti-homeostasis)（全仓库相对路径；7 组独立单文件 Python 脚本，零 `NaN`/`Inf`）  
 **方法论声明**：本文全文严格执行**三级证据分级铁律**（见第 1.4 节），所有数学推导与数值日志均可通过仓库脚本一键复核，绝不将数值观测冒充严格数学证明。
 

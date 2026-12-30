@@ -4,7 +4,10 @@
 
 **English** | [中文](README_zh.md)
 
+[![DOI](https://zenodo.org/badge/github/1517896182.svg)](https://doi.org/10.5281/zenodo.25789047)
+
 > **Author**: Ye Zhangche (`yukiY3`)  
+> **Zenodo DOI**: Concept DOI (all versions) [10.5281/zenodo.25789047](https://doi.org/10.5281/zenodo.25789047) · `v1.0.1` Archive [10.5281/zenodo.25789048](https://doi.org/10.5281/zenodo.25789048)  
 > **Full Manuscript & Audit Report**: [REPORT_en.md](REPORT_en.md) (English, with 13 English 300-DPI figures, 16 verified references, and AI-assisted transparency statement) · [PAPER.md](PAPER.md) (Chinese full manuscript) · [REPORT_zh.md](REPORT_zh.md) (Chinese audit summary)  
 > **Release Notes**: [RELEASE_NOTES_v1.0.0.md](RELEASE_NOTES_v1.0.0.md)  
 > **License**: Code under [MIT License](LICENSE); manuscripts and figures under CC BY 4.0.
@@ -104,4 +107,16 @@ python experiments/generate_english_figures.py
 
 ## 5. Citation
 
-If you use the proofs, code, datasets, or figures from this repository, please cite via the GitHub sidebar (**Cite this repository**) or [CITATION.cff](CITATION.cff).
+If you use the proofs, code, datasets, or figures from this repository, please cite via the GitHub sidebar (**Cite this repository**), [CITATION.cff](CITATION.cff), or the permanent Zenodo Concept DOI [`10.5281/zenodo.25789047`](https://doi.org/10.5281/zenodo.25789047):
+
+```bibtex
+@software{ye_2026_open_loop_mirrors,
+  author       = {Ye, Zhangche},
+  title        = {{Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Computational-Philosophical Study of Valence Absence in Autoregressive Pretraining and the Welfare Paradox of Self-Iterative Agents}},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.25789047},
+  url          = {https://doi.org/10.5281/zenodo.25789047}
+}
+```

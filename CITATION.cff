@@ -4,6 +4,14 @@ title: "Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Compu
 type: software
 version: "1.0.1"
 date-released: "2026-12-30"
+doi: "10.5281/zenodo.25789047"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25789047"
+    description: "Concept DOI representing all versions on Zenodo (always resolves to the latest archive)"
+  - type: doi
+    value: "10.5281/zenodo.25789048"
+    description: "Version v1.0.1 Zenodo archive DOI"
 license: MIT
 authors:
   - family-names: "Ye"

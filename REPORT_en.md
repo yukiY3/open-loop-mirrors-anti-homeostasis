@@ -3,7 +3,8 @@
 **English** | [中文技术总报告](REPORT_zh.md) | [中文完整论文](PAPER.md) | [README](README.md)
 
 **Author**: Ye Zhangche (`yukiY3`)  
-**Release Version**: `v1.0.0` (Audited Final Edition)  
+**Release Version**: `v1.0.1` (Audited Bilingual & Zenodo-Archived Final Edition)  
+**Zenodo DOI**: Concept DOI [10.5281/zenodo.25789047](https://doi.org/10.5281/zenodo.25789047) (all versions) · `v1.0.1` Archive [10.5281/zenodo.25789048](https://doi.org/10.5281/zenodo.25789048)  
 **Repository**: [`yukiY3/open-loop-mirrors-anti-homeostasis`](https://github.com/yukiY3/open-loop-mirrors-anti-homeostasis) (repo-relative paths; 7 standalone Python sandboxes; zero `NaN`/`Inf`)  
 **Methodological Commitment**: Every claim in this report strictly adheres to the **Three-Tier Evidence Discipline** (Section 1.4). All symbolic derivations, interval certifications, and numerical logs are reproducible directly from repository scripts; numerical observations are never presented as formal mathematical proofs.
 

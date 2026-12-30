@@ -4,7 +4,10 @@
 
 [English](README.md) | **中文**
 
+[![DOI](https://zenodo.org/badge/github/1517896182.svg)](https://doi.org/10.5281/zenodo.25789047)
+
 > **作者（Author）**：Ye Zhangche（`yukiY3`）  
+> **Zenodo 永久 DOI**：概念 DOI（全版本）[10.5281/zenodo.25789047](https://doi.org/10.5281/zenodo.25789047) ｜ `v1.0.1` 归档 [10.5281/zenodo.25789048](https://doi.org/10.5281/zenodo.25789048)  
 > **完整论文与报告**：[PAPER.md](PAPER.md)（中文完整论文全文，含 13 张中文图、16 篇核实参考文献与致谢声明） ｜ [REPORT_zh.md](REPORT_zh.md)（中文严格审计技术总报告） ｜ [REPORT_en.md](REPORT_en.md)（英文完整论文与审计总报告，配 13 张纯英文图）  
 > **发布说明**：[RELEASE_NOTES_v1.0.0.md](RELEASE_NOTES_v1.0.0.md)  
 > **开源许可**：代码采用 [MIT License](LICENSE)；论文正文与图表采用 CC BY 4.0 许可。
@@ -64,4 +67,4 @@ python reproduce_all.py --full          # 完整复现全部 7 个实验（约 1
 
 ## 六、引用格式（Citation）
 
-请使用仓库根目录的 [CITATION.cff](CITATION.cff)（GitHub 侧边栏支持一键复制 BibTeX）。更多文档导航：[PAPER.md](PAPER.md) ｜ [REPORT_zh.md](REPORT_zh.md) ｜ [REPORT_en.md](REPORT_en.md) ｜ [outputs/MORNING_REPORT.md](outputs/MORNING_REPORT.md) ｜ [MASTER_PLAN.md](MASTER_PLAN.md)。
+请使用仓库根目录的 [CITATION.cff](CITATION.cff)（GitHub 侧边栏支持一键复制 BibTeX），或直接引用永久 Zenodo 概念 DOI [`10.5281/zenodo.25789047`](https://doi.org/10.5281/zenodo.25789047)（`v1.0.1` 归档 [`10.5281/zenodo.25789048`](https://doi.org/10.5281/zenodo.25789048)）。更多文档导航：[PAPER.md](PAPER.md) ｜ [REPORT_zh.md](REPORT_zh.md) ｜ [REPORT_en.md](REPORT_en.md) ｜ [outputs/MORNING_REPORT.md](outputs/MORNING_REPORT.md) ｜ [MASTER_PLAN.md](MASTER_PLAN.md)。
