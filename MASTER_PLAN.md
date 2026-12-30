@@ -1,7 +1,7 @@
 # 研究总方案与三级证据分级索引（修订封箱版）
 
 > **项目推荐仓库名**：`open-loop-mirrors-anti-homeostasis`  
-> **文档导航**：完整论文请见 [PAPER.md](PAPER.md)；项目主页请见 [README.md](README.md)；技术审计报告与晨间速览请见 [REPORT.md](REPORT.md) 与 [outputs/MORNING_REPORT.md](outputs/MORNING_REPORT.md)。全部脚本均为独立单文件 Python 实现，无跨文件隐蔽依赖。
+> **文档导航**：英文完整论文与报告请见 [REPORT_en.md](REPORT_en.md)；中文完整论文请见 [PAPER.md](PAPER.md)；项目主页请见 [README.md](README.md) / [README_zh.md](README_zh.md)；中文技术审计报告与晨间速览请见 [REPORT_zh.md](REPORT_zh.md) 与 [outputs/MORNING_REPORT.md](outputs/MORNING_REPORT.md)。全部脚本均为独立单文件 Python 实现，无跨文件隐蔽依赖。
 
 ---
 

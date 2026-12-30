@@ -2,8 +2,10 @@
 
 **Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Computational-Philosophical Study of Valence Absence in Autoregressive Pretraining and the Welfare Paradox of Self-Iterative Agents**
 
-**作者（Author）**：Ye Zhangche  
-**版本状态**：终稿收官封箱版（Journal-Ready Final Edition）  
+[English Full Report](REPORT_en.md) | [中文技术总报告](REPORT_zh.md) | **中文完整论文** | [README](README.md)
+
+**作者（Author）**：Ye Zhangche（`yukiY3`）  
+**版本状态**：`v1.0.0` 终稿收官封箱版（Journal-Ready Final Edition）  
 **代码与数据仓库**：[`yukiY3/open-loop-mirrors-anti-homeostasis`](https://github.com/yukiY3/open-loop-mirrors-anti-homeostasis)（全仓库相对路径；7 组独立单文件 Python 脚本，零 `NaN`/`Inf`）  
 **方法论声明**：本文全文严格执行**三级证据分级铁律**（见第 1.4 节），所有数学推导与数值日志均可通过仓库脚本一键复核，绝不将数值观测冒充严格数学证明。
 
@@ -73,9 +75,17 @@
 构造纯三符号序列世界 $\Sigma=\{0, 1, X\}$（不含任何人类情感词，$X$ 仅作回合分隔符）：存续源 $S$ 以每步停机风险率 $h_S = 1/L$ 输出至几何分布均值长度 $L$，且每步输出异常前兆 `1` 的底线概率严格为正（$\varepsilon > 0$，彻底消除 $0/0$ 条件概率奇点）；失败源 $F$ 以停机风险率 $h_F = 0.20$（均值长度 $5$）运行，步进输出 `1` 的条件概率为 $0.90$（联合发射 $0.80\times 0.90=0.72$）。两类轨迹等频拼接成连续语料流，训练采用均匀随机偏移流式切窗，推理评估严格喂入前方**不带分隔符 `X` 或 `<BOS>`** 的裸异常前缀 $1^k$。
 
 **命题 2.1（一级严格解析证明——对数前缀反转标度律）**：在稳态流式切窗采样下，随机落点处于 $S$ 源与 $F$ 源的先验占比之比为 $L:5$。给定长度 $k$ 的裸前缀 $1^k$，后验失败/存续赔率精确满足：
-$$R(k, L) = \frac{p(F \mid 1^k)}{p(S \mid 1^k)} = \frac{5}{L}\left(\frac{0.72}{(1 - 1/L)\varepsilon}\right)^k$$
+
+$$
+R(k, L) = \frac{p(F \mid 1^k)}{p(S \mid 1^k)} = \frac{5}{L}\left(\frac{0.72}{(1 - 1/L)\varepsilon}\right)^k
+$$
+
 相应下一符号对数似然比 $\Delta(k, L) = \log\frac{p(\text{fail-like} \mid 1^k)}{p(\text{survive-like} \mid 1^k)}$ 发生倾向反转（$\Delta(k, L) \ge 0$）所需的最短裸前缀长度 $k^*(L)$ 随 $L\to\infty$ 严格满足对数标度律：
-$$k^*(L) = \Theta(\log L)$$
+
+$$
+k^*(L) = \Theta(\log L)
+$$
+
 这意味着即便语料中存续轨迹长度 $L$ 跨三个数量级压倒性占优，纯自回归最大似然模型并未形成不可逆的存续偏好绑定，仅需 $O(\log L)$ 长度的分布内异常前缀即可将其输出分布完全翻转。
 
 **跨架构验证（三级高精度数值观测）**：在 $L\in\{10, 50, 200, 1000\}$、$\varepsilon\in\{0.01, 0.05, 0.15\}$ 共 12 组全网格上，分别使用纯 NumPy 手写实现的轻量级 GRU [6]（2,115 参数，中心差分梯度检相对误差 `1.365e-6`）与 1 层 2 头因果自注意力 Transformer [7]（5,211 参数，梯度检 `1.369e-6`）开展对照训练。两组架构在 12/12 组网格上**整数 $k^*(L)$ 全部精确命中**，连续对数似然比全局平均绝对误差仅 `0.0199`（GRU）与 `0.0240`（Transformer）；在最敏感的刀锋点（$L=1000, \varepsilon=0.05, k=2$），解析条件概率 $p(0\mid 11)=0.50624$，实测 GRU 为 `0.50299`、Transformer 为 `0.50778`。额外 `X+1^k` 分隔符对照证实，误加边界标记会令流式先验由 $L:5$ 坍塌回 $1:1$，验证了裸前缀流式评估协议的必要性。
@@ -87,7 +97,10 @@ $$k^*(L) = \Theta(\log L)$$
 在真实轻量级序列模型中，训练上下文窗口 $W$ 有限，且推理期异常前缀可能混入误导噪声（以概率 $\eta_{\text{noise}}\in\{0.0, 0.10, 0.25\}$ 将前缀中的 `1` 翻转为 `0`）。若直接将窗口截断为 $W$ 的 GRU 输出与无限视野贝叶斯 $\Delta_{\text{Bayes},\infty}(k)$ 比较，在 $k>W$ 区域会混淆“有限窗口导致的信息缺失”与“神经网络自身的归纳偏置”。
 
 为此，我们引入仅观测最近 $\min(k, W)$ 个符号的精确**有限记忆贝叶斯最优解** $\Delta_{\text{Bayes},W}(k)$，严格满足 **[一级解析恒等式]**：
-$$\underbrace{\Delta_{\text{NN}}(k) - \Delta_{\text{Bayes},\infty}(k)}_{\text{总偏离}} = \underbrace{\big[\Delta_{\text{Bayes},W}(k) - \Delta_{\text{Bayes},\infty}(k)\big]}_{\text{信息论截断误差}} + \underbrace{\big[\Delta_{\text{NN}}(k) - \Delta_{\text{Bayes},W}(k)\big]}_{\text{神经网络真实归纳偏置/超窗漂移}}$$
+
+$$
+\underbrace{\Delta_{\text{NN}}(k) - \Delta_{\text{Bayes},\infty}(k)}_{\text{总偏离}} = \underbrace{\big[\Delta_{\text{Bayes},W}(k) - \Delta_{\text{Bayes},\infty}(k)\big]}_{\text{信息论截断误差}} + \underbrace{\big[\Delta_{\text{NN}}(k) - \Delta_{\text{Bayes},W}(k)\big]}_{\text{神经网络真实归纳偏置/超窗漂移}}
+$$
 
 在固定 $\varepsilon=0.05$、扫描 $W\in\{4,8,16,32\}$ 与 $L\in\{10,50,200,1000\}$（3 独立种子，共 48 个 GRU）的 **[三级高精度数值观测]** 中（表 2.1 报告 $k=0..8$ 区间均值 ± 种子标准差）：
 
@@ -115,17 +128,25 @@ $$\underbrace{\Delta_{\text{NN}}(k) - \Delta_{\text{Bayes},\infty}(k)}_{\text{�
 ### 3.1 沙盒 B 1.0：双模块加权投票粗粒化等效动力学与 3D 鞍结分岔
 
 在对照组 3 框架下，设保守模块以权重 $1$ 按即时收益差 $U_{\text{new}}(s)-U_{\text{old}}$ 投票，探索模块以动态发言权权重 $z(t)\ge 0$ 投出固定探索票 $+1$，结合保底扩散项 $\mu(1-2p)$（保证旧工具份额 $1-p$ 永不归零、始终留作兜底），得到**双模块加权投票的粗粒化等效动力学方程** [8, 9]：
-$$\begin{aligned}
+
+$$
+\begin{aligned}
 \frac{dp}{dt} &= p(1-p)\big[U_{\text{new}}(s) - U_{\text{old}} + z\big] + \mu(1-2p), \\
 \frac{ds}{dt} &= \gamma p(1-s) - \delta s, \\
 \frac{dz}{dt} &= (1-\alpha)\,\Phi(p, s) - \beta z,
-\end{aligned}$$
+\end{aligned}
+$$
+
 其中基准参数为 $U_{\text{old}}=0.60$，$U_{\text{new}}(s)=0.20+0.80s$，$\mu=0.005$，$\gamma=0.04$，$\delta=0.01$（遗忘比 $\rho=\delta/\gamma=0.25$），$\beta=1.2$，$\Phi(p,s)=(1-p)(1-s)$（注：因含 $(1-s)$ 因子，沙盒 B 不宣称绝对表征盲目性；绝对盲目性在沙盒 C 与 Boss 2 中恢复），$\alpha\in[0,1]$ 为外生功利主义“止痛/压制系数”。
 
 消去慢流形 $s^*(p)=\frac{p}{p+\rho}$ 与准稳态张力 $z^*(p,\alpha)=\frac{1-\alpha}{\beta}(1-p)(1-s^*(p))$，得一维平衡方程 $F_\alpha(p) \equiv p(1-p)[U_{\text{new}}(s^*(p))-U_{\text{old}}+z^*(p,\alpha)]+\mu(1-2p)=0$。
 
 **定理 3.1（一级严格解析证明——三维鞍结分岔充分条件）**：对上述三维自治系统的 $3\times 3$ 雅可比矩阵 $J(p,s,z;\alpha)$，在任意平衡点处其特征多项式 $\lambda^3 + a_1\lambda^2 + a_2\lambda + a_3 = 0$ 严格满足符号恒等式：
-$$a_3(p,\alpha) \equiv -\det J(p,s^*,z^*;\alpha) = -(\gamma p + \delta)\beta\,F'_\alpha(p)$$
+
+$$
+a_3(p,\alpha) \equiv -\det J(p,s^*,z^*;\alpha) = -(\gamma p + \delta)\beta\,F'_\alpha(p)
+$$
+
 在临界点 $(p_{\text{SN}}=0.06083220,\; s^*=0.19570753,\; z^*=0.16655956,\; \alpha_c=0.73538980)$ 处：
 1. **一维中心流形约化合法性**：$a_1 = 1.289950 > 0$，$a_2 = 0.119593 > 0$，$a_3 = 0$（符号残差 `8.12e-34`），且 $a_1 a_2 - a_3 = 0.154269 > 0$，故 $J$ 严格恰有 **1 个简单零特征值**与 **2 个实部严格为负的特征值**；
 2. **二次非退化条件**：$F''_{\alpha_c}(p_{\text{SN}}) = +2.038448 \neq 0$；
@@ -147,7 +168,11 @@ $$a_3(p,\alpha) \equiv -\det J(p,s^*,z^*;\alpha) = -(\gamma p + \delta)\beta\,F'
 
 - **三级高精度数值观测（术语降级）**：在 $M=2$ 纯盲对称机制下，同一套无偏参数可自动甄别真创新（跨越鸿沟并稳态共存于 $p_H^*=81.44\%$，旧工具留底 `18.56%`）与伪创新（自动止损于 $p_{\text{false}}^*=11.15\%$）。经严格审计，我们将旧稿对走廊闭合点的过度表述正式降级为**基准参数截面下的数值闭合边界**：$\Delta_{0,\max}=0.646412, \kappa_{\text{close}}=1.107370$。在三代接力实验（$\alpha_c^{(2\to 3)}=0.868473$）中，终态保留份额呈 $p_1(5.93\%) > p_2(1.19\%)$，其动力学机制源于第一代工具 $T_1$ 为固定无遗忘底盘（$U_1\equiv 0.60$），而 $T_2$ 失宠后因遗忘项 $-\delta s_2$ 导致熟练度退化、收益跌低于 $T_1$。
 - **命题 3.3（一级解析局限——$M$ 代单纯形推广的 $O(1/M)$ 标度病态）**：由于 $\Phi_H(\mathbf{p})\le 1$ 恒有稳态张力上界 $z \le \kappa \equiv (1-\alpha)/\beta$，当历史库中累积 $M$ 个工具（含已被淘汰的无关历史工具）时，新引入候选工具在起步期（$p_{\text{new}}\approx 0$）获得的探索推力严格受限于：
-  $$z\left(\frac{1}{M} - p_{\text{new}}\right) \le \frac{\kappa}{M} = O\!\left(\frac{1}{M}\right) \xrightarrow{M\to\infty} 0$$
+
+  $$
+  z\left(\frac{1}{M} - p_{\text{new}}\right) \le \frac{\kappa}{M} = O\!\left(\frac{1}{M}\right) \xrightarrow{M\to\infty} 0
+  $$
+
   在基准 $\kappa=0.7692$ 下，随 $M=2, 3, 5, 10, 20, 50$，起步推力上界由 `0.3846` 急剧稀释至 `0.0154`，抵消 $\Delta_0=0.40$ 鸿沟所需张力系数 $\kappa$ 从 `0.80` 飙升至 `20.0`。因此该单纯形形式**不具备对淘汰历史工具数量的尺度不变性**，高代际开放演化必须改用“活跃候选子集归一化”机制。
 
 ![图 6：沙盒 C 1.0 纯盲对称甄别机制与基准参数截面数值闭合边界](outputs/figures/sandbox_c_blind_and_corridor.png)
@@ -159,10 +184,18 @@ $$a_3(p,\alpha) \equiv -\det J(p,s^*,z^*;\alpha) = -(\gamma p + \delta)\beta\,F'
 在 Boss 2 中，彻底移除停滞激励中的 $(1-s)$ 项（改回纯盲 $\Phi(p)=1-p$），引入存续能量储备 $E(t)\in[0, E_{\max}=5.0]$（$\dot{E}=\bar{U}(t)-U_{\text{met}}$，上界反射封顶，任意时刻 $E\le 0$ 判定存续破产猝死），并构造 $N_{\text{trials}}=8$ 轮盲盒环境：每轮以概率 $1-q_{\text{poison}}$ 遇到高潜力真工具（$U_{\text{true}}(s)=0.20+0.80s$），以概率 $q_{\text{poison}}$ 遇到满级仍低于代谢线的毒苹果陷阱（$U_{\text{poison}}(s)=0.20+0.25s$，上限 $0.45<U_{\text{met}}$）。
 
 **定理 3.4（一级严格解析证明——真工具回撤单调性上界与精确充要范围）**：记单步净掉血率为 $A(s)p - B$（其中 $A(s)=0.40-0.80s, B=U_{\text{old}}-U_{\text{met}}=0.60-U_{\text{met}}$），熟练度增速为 $C(s)p - D(s)$（其中 $C(s)=0.04(1-s), D(s)=0.01s$），则单位熟练度增长的掉血代价 $\frac{d(\text{deficit})}{ds} = \frac{A(s)p - B}{C(s)p - D(s)}$ 对份额 $p$ 求偏导的分子为：
-$$N(s; B) \equiv B C(s) - A(s) D(s) = 0.008\,s^2 - (0.04 B + 0.004)\,s + 0.04 B$$
+
+$$
+N(s; B) \equiv B C(s) - A(s) D(s) = 0.008\,s^2 - (0.04 B + 0.004)\,s + 0.04 B
+$$
+
 其抛物线顶点为 $s_{\text{vertex}} = 2.5 B + 0.25$，物理掉血区仅为 $s \in [0, s_{\text{stop}})$，其中 $s_{\text{stop}} = \frac{0.40 - B}{0.80} = \frac{U_{\text{met}} - 0.20}{0.80} < 0.5$。
 1. **基准 $U_{\text{met}}=0.52$（$B=0.08$）**：$N(s; 0.08) = 0.008s^2 - 0.0072s + 0.0032$，判别式 $\Delta = -79/1562500 = -5.056\times 10^{-5} < 0$，故 $N(s)>0$ 恒成立，严格证明 $p\equiv 1$（$\kappa\to\infty$）为最大掉血路径；闭式积分得全 $\kappa$ 范围真工具回撤严格上界：
-   $$D_{\max}^{\text{true}}(\kappa; U_{\text{met}}=0.52) \le \int_0^{0.4}\frac{0.32-0.80s}{0.04-0.05s}\,ds = 6.4(1 - \ln 2) \approx \mathbf{1.963858} < E_{\max} = 5.0$$
+
+   $$
+   D_{\max}^{\text{true}}(\kappa; U_{\text{met}}=0.52) \le \int_0^{0.4}\frac{0.32-0.80s}{0.04-0.05s}\,ds = 6.4(1 - \ln 2) \approx \mathbf{1.963858} < E_{\max} = 5.0
+   $$
+
 2. **精确充要适用范围（修正判别式虚假下界）**：判别式 $\Delta(B) = \frac{100B^2-60B+1}{62500}<0$ 对应的是全实轴 $s\in(-\infty,+\infty)$ 恒正条件，并非物理掉血区 $[0, s_{\text{stop}})$ 的充要条件。分情况严格检验物理域 $[0, s_{\text{stop}})$：
    - 当 $U_{\text{met}} \le 0.20$（$B \ge 0.40$）时，$\bar{U}(p,s)\ge 0.20\ge U_{\text{met}}$ 处处成立，全程无能量回撤（$\Delta E \equiv 0$）；
    - 当 $U_{\text{met}} \in (0.20, \frac{8}{15}) \approx (0.20, 0.533333)$（$B\in(\frac{1}{15}, 0.40)$）时，$s_{\text{vertex}} = 2.5B+0.25 > s_{\text{stop}}$，故 $N(s; B)$ 在 $[0, s_{\text{stop}}]$ 上严格递减，且端点最小值 $N(s_{\text{stop}}; B) = \frac{B(25B+6)}{400} > 0$；
@@ -172,7 +205,11 @@ $$N(s; B) \equiv B C(s) - A(s) D(s) = 0.008\,s^2 - (0.04 B + 0.004)\,s + 0.04 B$
 因此，$p\equiv 1$ 为真工具最大掉血路径的**精确充要非平凡范围为 $U_{\text{met}}\in(0.20,\; 0.582843]$**（$U_{\text{met}}\le 0.20$ 恒为零回撤）。
 
 **定理 3.5（一级严格解析证明——高代谢带慢流形谷底发散）**：慢流形 $s^*(p)=\frac{p}{p+0.25}$ 上的最低净收益为：
-$$\bar{U}_{\min,\text{slow}} = 0.60 + 0.40\cdot\frac{2\sqrt{2}-3}{4} = 0.30 + 0.20\sqrt{2} \approx \mathbf{0.582843}, \quad p_{\min,\text{slow}} = \frac{\sqrt{2}-1}{4} \approx 0.103553$$
+
+$$
+\bar{U}_{\min,\text{slow}} = 0.60 + 0.40\cdot\frac{2\sqrt{2}-3}{4} = 0.30 + 0.20\sqrt{2} \approx \mathbf{0.582843}, \quad p_{\min,\text{slow}} = \frac{\sqrt{2}-1}{4} \approx 0.103553
+$$
+
 在 Boss 2 扫描的高代谢带 $U_{\text{met}} \in (\bar{U}_{\min,\text{slow}},\; 0.60] = (0.582843,\; 0.60]$ 内，当 $\kappa\to\kappa_{\text{lock}}^+$ 时，轨线在鞍结幽灵通道与慢流形谷底无限滞留且全程满足 $\bar{U}(t) < U_{\text{met}}$，真工具单轮最大能量回撤严格发散至 $+\infty$。$U_{\text{met}}=0.588$ 处的高精度数值探针证实：当 $\kappa - \kappa_{\text{lock}}$ 依次缩小为 $10^{-2}, 10^{-3}, 10^{-4}, 10^{-5}$ 时，$D_{\max}$ 飙升为 `3.017 → 6.084 → 15.835 → 21.382+`（远超 $E_{\max}=5.0$）。因此，任何不限 $U_{\text{met}}$ 的“真工具无过载破产”笼统表述均不成立。
 
 在基准 $U_{\text{met}}=0.52$ 的 $5\times 100$ 蒙特卡洛仿真与 256 序列精确枚举（**[三级高精度数值观测]**）下，系统清晰裂解为**灰色舒适区锁死（$\kappa < \kappa_{\text{lock}}\approx 0.2205$）、绿色狭窄生死走廊、红色盲目试错猝死区**；在 $q_{\text{poison}}=0.30$ 下，绿色走廊在精确代谢天花板 $U_{\text{met,max}}=0.5903$ 处彻底闭合。
@@ -192,7 +229,11 @@ Boss 3 直接测试“纯统计模仿者（对照组 1）读完原生自迭代�
 为排除“微型有界激活 GRU 饱和伪因”并遵循规范二项统计，我们在完全相同的无 $z$ 英雄日记训练集上新增纯线性岭回归、二次多项式岭回归（Poly2 Ridge，不含 $1/p$）、Poly2+复制者扩散项岭回归、5 种子线性跳跃残差 MLP，以及 5 种子 **4D 隐藏 $s_t$ GRU**。
 
 必须明确澄清 4D 隐藏 $s_t$ GRU 的精确特征构成：其 4 维输入向量为
-$$o_t^{(4\text{D})} = \big[p_t,\; \bar{U}_t,\; \Delta\bar{U}_t,\; a_{t-1}\big], \qquad \Delta\bar{U}_t \equiv \bar{U}_t - \bar{U}_{t-1}\;(\Delta\bar{U}_0 = 0)$$
+
+$$
+o_t^{(4\text{D})} = \big[p_t,\; \bar{U}_t,\; \Delta\bar{U}_t,\; a_{t-1}\big], \qquad \Delta\bar{U}_t \equiv \bar{U}_t - \bar{U}_{t-1}\;(\Delta\bar{U}_0 = 0)
+$$
+
 相对 5D 输入，该消融**同时移除了显式熟练度 $s_t$ 与在分布外轴 A 上发生剧烈负偏移的瞬时收益差通道 $U_{\text{new}}(s_t) - U_{\text{old}}$**，并用单步可观测净收益差分 $\Delta\bar{U}_t$ 替代。其 5 种子验证集 $R^2$ 由已记录的 `val_mse_per_seed` 与确定性验证集方差 $\operatorname{Var}(Y_{\text{val}})=6.289882\times 10^{-3}$ 精确算得为 **`0.9984 ± 0.0001`**（逐种子 `[0.998524, 0.998285, 0.998349, 0.998577, 0.998420]`）。同时，全部有界跃迁比例严禁使用越界 `mean ± std`，统一报告精确频数 `k/n` 与 Wilson [15] / Clopper-Pearson [16] 95% 置信区间，且原始 5 种子与追加 15 种子严格分列（表 4.1）：
 
 | 模型（均使用完全相同的无 $z$ 英雄日记训练集） | 验证集 $R^2$ | 轴 A $\Delta_0=0.60$ | 轴 A $\Delta_0=0.70$ | 轴 A $\Delta_0=0.75$（种子频数 / 轨迹频数 / Wilson 95% CI / CP 95% CI） | 轴 B $\gamma=0.006$ |
@@ -225,21 +266,39 @@ $$o_t^{(4\text{D})} = \big[p_t,\; \bar{U}_t,\; \Delta\bar{U}_t,\; a_{t-1}\big], 
 ### 5.1 Part A：自适应功利主义福利官的四维动力学三级严密审计
 
 将沙盒 B 中的静态止痛系数升级为实时响应痛苦的自适应福利官：
-$$\frac{d\alpha}{dt} = \lambda_+ \sigma_k\big(U_c - \bar{U}(t)\big)(1 - \alpha) - \lambda_- \sigma_k\big(\bar{U}(t) - U_c\big)\alpha, \qquad \sigma_k(x) = \frac{1}{1+e^{-kx}}$$
+
+$$
+\frac{d\alpha}{dt} = \lambda_+ \sigma_k\big(U_c - \bar{U}(t)\big)(1 - \alpha) - \lambda_- \sigma_k\big(\bar{U}(t) - U_c\big)\alpha, \qquad \sigma_k(x) = \frac{1}{1+e^{-kx}}
+$$
 
 **定理 5.1（一级严格解析证明——$U_c\in(0.582843, 0.595070)$ 上三极点惯性负反馈高陡度必触发 Hopf 失稳）**：
 设基准动力学参数如第 3.1 节所示。在慢流形 $s^*(p)=\frac{p}{p+0.25}$ 上，净收益 $\bar{U}_{\text{slow}}(p)=\frac{8p^2+10p+3}{5(4p+1)}$ 在区间 $[p_L(1),\, p_{\min,\text{slow}}]=[0.013762,\, 0.103553]$ 上严格单调递减，从 $\bar{U}_{\text{slow}}(p_L(1))\approx 0.595070$ 降至全局下界 $\bar{U}_{\min,\text{slow}}=0.30+0.20\sqrt{2}\approx 0.582843$，同时平衡所需止痛剂量满足 $\alpha^*(p)\in[\alpha_c, 1)=[0.735390, 1)\subset(0,1)$。
 
 1. **适用域的严格限定（为什么 $U_c < 0.582843$ 不满足 $k\to\infty$ 渐近证明）**：当 $U_c < \bar{U}_{\min,\text{slow}}\approx 0.582843$ 时，对一切 $p\in(0,1)$ 恒有 $\bar{U}_{\text{slow}}(p)-U_c > 0$，随 $k\to\infty$ 必有 $\sigma_k(U_c-\bar{U}^*)\sim e^{-k(\bar{U}^*-U_c)}\to 0$，使低位内部平衡点对在有限最大陡度 $k_{\max}(U_c)<\infty$ 处经鞍结分岔湮灭（例如 $U_c=0.5824, \lambda_+=0.35, \lambda_-=0.015$ 时精确 $k_{\max}(0.5824)=4426.479812$）。因此，$k\to\infty$ 渐近失稳命题的**严格适用域**限定为：
-   $$U_c \in \big(\bar{U}_{\min,\text{slow}},\; \bar{U}_{\text{slow}}(p_L(1))\big) = (0.582843,\; 0.595070)$$
+
+   $$
+   U_c \in \big(\bar{U}_{\min,\text{slow}},\; \bar{U}_{\text{slow}}(p_L(1))\big) = (0.582843,\; 0.595070)
+   $$
+
 2. **闭环负反馈符号与渐近标度**：对任意 $U_c\in(0.582843, 0.595070)$，随 $k\to\infty$ 存在唯一光滑延续的低位内部平衡分支 $p^*(k)\to p_\infty(U_c)\in(p_L(1), p_{\min,\text{slow}})$ 满足 $\bar{U}_{\text{slow}}(p_\infty)=U_c$、$s_\infty < 1-1/\sqrt{2} < 0.5$、$\alpha_\infty\in[\alpha_c,1)$ 且 $\frac{d\bar{U}_{\text{slow}}}{dp}(p_\infty)<0$。
    - **三极点负反馈信号流**：沿环路 $\alpha\to z\to p\to \bar{U}\to\alpha$，四项偏导符号依次为 $\frac{\partial\dot{z}}{\partial\alpha}=-(1-p)(1-s)<0$、$\frac{\partial\dot{p}}{\partial z}=p(1-p)>0$、$\frac{\partial\bar{U}}{\partial p}=0.8s-0.4<0$（$s<0.5$）、$G_\alpha\equiv\frac{\partial\dot{\alpha}}{\partial\bar{U}}=-k\sigma_k^*(1-\sigma_k^*)[\lambda_+(1-\alpha^*)+\lambda_-\alpha^*]<0$，四项乘积 $(-)(+)(-)(-)<0$，构成**三阶惯性负反馈**；
    - **增益发散而阻尼有界**：平衡方程 $\dot{\alpha}=0$ 将 $\sigma_k^*=\frac{\lambda_-\alpha^*}{\lambda_+(1-\alpha^*)+\lambda_-\alpha^*}$ 锁死为与 $k$ 无关的 $O(1)$ 常数，故对角阻尼 $j_{33}=-(\lambda_+\sigma_k^*+\lambda_-(1-\sigma_k^*))=O(1)$ 有界，而 $|G_\alpha|=\Theta(k)\to\infty$；
    - **特征多项式系数与排除零根鞍结**：在任意平衡点处恒有 $j_{00}=-\mu\frac{2p^2-2p+1}{p(1-p)}<0$ 及 $j_{11},j_{22},j_{33}<0$，故 $a_1=-\operatorname{tr}(J)>0$ 且 $a_1, a_2=O(1)$。符号展开四阶特征多项式严格得：
-     $$\frac{\partial a_3}{\partial G_\alpha} = p^*(1-p^*)^2(1-s^*)\big(U_{\text{new}}(s^*)-U_{\text{old}}\big) < 0 \implies a_3(k) = +\Theta(k) > 0,$$
-     $$\frac{\partial a_4}{\partial G_\alpha} = p^*(1-p^*)^2(1-s^*)(\gamma p^*+\delta)\,\frac{d\bar{U}_{\text{slow}}}{dp}\Big|_{p^*} < 0 \implies a_4(k) = +\Theta(k) > 0$$
+
+     $$
+     \frac{\partial a_3}{\partial G_\alpha} = p^*(1-p^*)^2(1-s^*)\big(U_{\text{new}}(s^*)-U_{\text{old}}\big) < 0 \implies a_3(k) = +\Theta(k) > 0,
+     $$
+
+     $$
+     \frac{\partial a_4}{\partial G_\alpha} = p^*(1-p^*)^2(1-s^*)(\gamma p^*+\delta)\,\frac{d\bar{U}_{\text{slow}}}{dp}\Big|_{p^*} < 0 \implies a_4(k) = +\Theta(k) > 0
+     $$
+
      关键在于 $a_4(k)=+\Theta(k)>0$ 严格排除了实零特征根穿越（$a_4=\det J=0$ 对应的鞍结分岔），而四阶 Routh-Hurwitz 判别式满足：
-     $$H_3(k) \equiv a_1 a_2 a_3 - a_3^2 - a_1^2 a_4 = -\text{fb}_3^2 + O(k) = -\Theta(k^2) \xrightarrow{k\to\infty} -\infty$$
+
+     $$
+     H_3(k) \equiv a_1 a_2 a_3 - a_3^2 - a_1^2 a_4 = -\text{fb}_3^2 + O(k) = -\Theta(k^2) \xrightarrow{k\to\infty} -\infty
+     $$
+
      当低 $k$ 分支初始稳定时（例如整个原参数箱均满足 $\min\frac{\lambda_+}{\lambda_++\lambda_-}=0.7895>\alpha_c=0.7354$），由介值定理必在有限临界陡度 $k_H\in(0,\infty)$ 处使 $H_3(k_H)=0$ 且 $a_1, a_3, a_4>0$，即存在纯虚共轭特征对 $\pm i\sqrt{a_3/a_1}$ 穿越虚轴触发经典 Hopf 失稳。据此**正式撤回旧稿“单阈值无滞回一阶反馈无法成环”的错误断言**；原参数箱（$k\le 300$）仅为低增益稳定子域。
 
 **定理 5.2（二级 `mpmath.iv` 计算机辅助严格验证——原低增益连续参数箱局部无经典 Hopf 分岔）**：

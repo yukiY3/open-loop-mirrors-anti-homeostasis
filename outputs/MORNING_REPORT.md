@@ -1,7 +1,7 @@
 # 晨间验收总报告（最终数学严格化修订版）
 
 > **修订状态**：已全面执行三级证据分级铁律（一级严格解析证明 / 二级 `mpmath.iv` 计算机辅助验证 / 三级高精度数值观测），完成全部 7 处漏洞补跑、对照组核验与路径规范化（全仓库相对路径）。  
-> **配套入口**：[../PAPER.md](../PAPER.md) ｜ [../README.md](../README.md) ｜ [../REPORT.md](../REPORT.md) ｜ [../MASTER_PLAN.md](../MASTER_PLAN.md)
+> **配套入口**：[../REPORT_en.md](../REPORT_en.md) ｜ [../PAPER.md](../PAPER.md) ｜ [../REPORT_zh.md](../REPORT_zh.md) ｜ [../README.md](../README.md) ｜ [../README_zh.md](../README_zh.md) ｜ [../RELEASE_NOTES_v1.0.0.md](../RELEASE_NOTES_v1.0.0.md) ｜ [../MASTER_PLAN.md](../MASTER_PLAN.md)
 
 ---
 

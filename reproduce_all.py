@@ -73,9 +73,12 @@ EXPECTED_FIGURE_STEMS = [
 ]
 
 DOCS_TO_AUDIT = [
-    "PAPER.md",
     "README.md",
-    "REPORT.md",
+    "README_zh.md",
+    "REPORT_en.md",
+    "REPORT_zh.md",
+    "PAPER.md",
+    "RELEASE_NOTES_v1.0.0.md",
     "MASTER_PLAN.md",
     "outputs/MORNING_REPORT.md",
 ]
@@ -106,12 +109,13 @@ def verify_release() -> bool:
         except Exception as exc:
             errors.append(f"Invalid JSON or non-finite values in {rel}: {exc}")
 
-    for stem in EXPECTED_FIGURE_STEMS:
-        for ext in (".png", ".pdf"):
-            rel = f"outputs/figures/{stem}{ext}"
-            p = ROOT / rel
-            if not p.exists() or p.stat().st_size == 0:
-                errors.append(f"Missing or empty figure: {rel}")
+    for fig_dir in ("outputs/figures", "outputs/figures_en"):
+        for stem in EXPECTED_FIGURE_STEMS:
+            for ext in (".png", ".pdf"):
+                rel = f"{fig_dir}/{stem}{ext}"
+                p = ROOT / rel
+                if not p.exists() or p.stat().st_size == 0:
+                    errors.append(f"Missing or empty figure: {rel}")
 
     banned_paths = ("C:/Users", "C:\\Users", "file:///")
     for rel in DOCS_TO_AUDIT:
@@ -139,7 +143,7 @@ def verify_release() -> bool:
 
     print(
         f"INTEGRITY CHECK PASSED: {len(EXPECTED_DATA)} finite JSON files, "
-        f"{len(EXPECTED_FIGURE_STEMS)} PNG+PDF figure pairs, "
+        f"{len(EXPECTED_FIGURE_STEMS)} ZH + {len(EXPECTED_FIGURE_STEMS)} EN PNG+PDF figure pairs, "
         f"and {len(DOCS_TO_AUDIT)} clean relative-link Markdown documents verified."
     )
     return True

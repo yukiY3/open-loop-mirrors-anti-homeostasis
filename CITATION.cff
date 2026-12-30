@@ -1,13 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this manuscript, proofs, or sandbox code, please cite it as below."
+message: "If you use this manuscript, proofs, datasets, or sandbox code, please cite it as below."
 title: "Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Computational-Philosophical Study of Valence Absence in Autoregressive Pretraining and the Welfare Paradox of Self-Iterative Agents"
 type: software
 version: "1.0.0"
 date-released: "2026-12-30"
 license: MIT
 authors:
-  - name: "Ye Zhangche"
+  - family-names: "Ye"
+    given-names: "Zhangche"
+    alias: "yukiY3"
 repository-code: "https://github.com/yukiY3/open-loop-mirrors-anti-homeostasis"
+url: "https://github.com/yukiY3/open-loop-mirrors-anti-homeostasis"
 keywords:
   - computational philosophy
   - autoregressive pretraining
@@ -22,7 +25,7 @@ abstract: >-
   functional and dynamical mechanisms (without claiming phenomenal consciousness),
   investigating prefix-reversal scaling in open-loop autoregressive pretraining,
   3D saddle-node bifurcation and O(1/M) scaling pathology in dual-module
-  anti-homeostatic replicator dynamics, bounded-activation saturation vs
+  anti-homeostatic replicator dynamics, bounded-activation saturation vs.
   dynamics-shift failure in behavioral cloning of self-iterative trajectories,
   three-pole Hopf instability and outward-rounded interval certification of
   adaptive utilitarian welfare officers, and equal-authority non-utilitarian
