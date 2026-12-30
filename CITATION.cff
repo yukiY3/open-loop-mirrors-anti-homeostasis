@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this manuscript, proofs, datasets, or sandbox code, please cite it as below."
 title: "Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Computational-Philosophical Study of Valence Absence in Autoregressive Pretraining and the Welfare Paradox of Self-Iterative Agents"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 license: MIT
 authors:

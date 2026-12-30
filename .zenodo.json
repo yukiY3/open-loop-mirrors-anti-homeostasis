@@ -1,0 +1,22 @@
+{
+  "title": "Open-Loop Mirrors, Anti-Homeostatic Tension, and Survival Fuses: A Computational-Philosophical Study of Valence Absence in Autoregressive Pretraining and the Welfare Paradox of Self-Iterative Agents",
+  "upload_type": "software",
+  "description": "A computational-philosophical and dynamical-systems study strictly scoped to functional and dynamical mechanisms (without claiming phenomenal consciousness), investigating prefix-reversal scaling in open-loop autoregressive pretraining, 3D saddle-node bifurcation and O(1/M) scaling pathology in dual-module anti-homeostatic replicator dynamics, bounded-activation saturation vs. dynamics-shift failure in behavioral cloning of self-iterative trajectories, three-pole Hopf instability and outward-rounded interval certification of adaptive utilitarian welfare officers, and equal-authority non-utilitarian safety-floor fuse protocols. Includes 7 standalone reproducible Python sandboxes, 7 audited JSON datasets, 13 bilingual (EN/ZH) 300-DPI PNG and vector PDF figure pairs, and full three-tier audited bilingual manuscripts (REPORT_en.md, PAPER.md, REPORT_zh.md).",
+  "creators": [
+    {
+      "name": "Ye, Zhangche"
+    }
+  ],
+  "keywords": [
+    "computational philosophy",
+    "autoregressive pretraining",
+    "anti-homeostatic tension",
+    "bifurcation theory",
+    "validated numerics",
+    "interval arithmetic",
+    "AI welfare",
+    "safety-floor shielding"
+  ],
+  "license": "mit",
+  "access_right": "open"
+}
